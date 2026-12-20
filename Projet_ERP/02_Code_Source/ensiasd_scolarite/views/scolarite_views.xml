@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_cours_form" model="ir.ui.view">
+        <field name="name">ensiasd.cours.form</field>
+        <field name="model">ensiasd.cours</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_generer_resume_ia" string="Generer le resume IA" type="object" class="oe_highlight" groups="ensiasd_scolarite.group_ensiasd_professeur"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="module_id"/>
+                        <field name="professeur_id"/>
+                        <field name="support_pdf" filename="nom_fichier"/>
+                        <field name="nom_fichier" invisible="1"/>
+                    </group>
+                    <notebook>
+                        <page string="Resume IA">
+                            <field name="resume_ia"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_cours_list" model="ir.ui.view">
+        <field name="name">ensiasd.cours.list</field>
+        <field name="model">ensiasd.cours</field>
+        <field name="arch" type="xml">
+            <list><field name="name"/><field name="module_id"/><field name="professeur_id"/></list>
+        </field>
+    </record>
+    <record id="view_emploi_list" model="ir.ui.view">
+        <field name="name">ensiasd.emploi.list</field>
+        <field name="model">ensiasd.emploi</field>
+        <field name="arch" type="xml">
+            <list editable="bottom"><field name="name"/><field name="filiere_id"/><field name="module_id"/><field name="professeur_id"/><field name="date_debut"/><field name="date_fin"/><field name="salle"/></list>
+        </field>
+    </record>
+    <record id="view_note_list" model="ir.ui.view">
+        <field name="name">ensiasd.note.list</field>
+        <field name="model">ensiasd.note</field>
+        <field name="arch" type="xml">
+            <list editable="bottom"><field name="etudiant_id"/><field name="module_id"/><field name="note_cc"/><field name="note_exam"/><field name="note_finale"/></list>
+        </field>
+    </record>
+    <record id="view_examen_list" model="ir.ui.view">
+        <field name="name">ensiasd.examen.list</field>
+        <field name="model">ensiasd.examen</field>
+        <field name="arch" type="xml">
+            <list editable="bottom"><field name="name"/><field name="type_eval"/><field name="filiere_id"/><field name="module_id"/><field name="date_examen"/><field name="salle"/><field name="surveillant_ids" widget="many2many_tags"/></list>
+        </field>
+    </record>
+    <record id="view_module_list" model="ir.ui.view">
+        <field name="name">ensiasd.module.list</field>
+        <field name="model">ensiasd.module</field>
+        <field name="arch" type="xml">
+            <list editable="bottom"><field name="code"/><field name="name"/><field name="filiere_id"/><field name="professeur_id"/></list>
+        </field>
+    </record>
+    <record id="view_filiere_list" model="ir.ui.view">
+        <field name="name">ensiasd.filiere.list</field>
+        <field name="model">ensiasd.filiere</field>
+        <field name="arch" type="xml">
+            <list editable="bottom"><field name="code"/><field name="name"/><field name="responsable_id"/></list>
+        </field>
+    </record>
+
+    <record id="act_cours" model="ir.actions.act_window"><field name="name">Cours &amp; IA</field><field name="res_model">ensiasd.cours</field><field name="view_mode">list,form</field></record>
+    <record id="act_emploi" model="ir.actions.act_window"><field name="name">Emplois du temps</field><field name="res_model">ensiasd.emploi</field><field name="view_mode">list,form</field></record>
+    <record id="act_note" model="ir.actions.act_window"><field name="name">Notes</field><field name="res_model">ensiasd.note</field><field name="view_mode">list,form</field></record>
+    <record id="act_examen" model="ir.actions.act_window"><field name="name">Examens</field><field name="res_model">ensiasd.examen</field><field name="view_mode">list,form</field></record>
+    <record id="act_module" model="ir.actions.act_window"><field name="name">Modules</field><field name="res_model">ensiasd.module</field><field name="view_mode">list,form</field></record>
+    <record id="act_filiere" model="ir.actions.act_window"><field name="name">Filieres</field><field name="res_model">ensiasd.filiere</field><field name="view_mode">list,form</field></record>
+
+    <menuitem id="menu_root" name="ENSIASD Scolarite" sequence="10"/>
+    <menuitem id="menu_cours" name="Cours &amp; IA" parent="menu_root" action="act_cours" sequence="1"/>
+    <menuitem id="menu_emploi" name="Emplois du temps" parent="menu_root" action="act_emploi" sequence="2"/>
+    <menuitem id="menu_note" name="Notes" parent="menu_root" action="act_note" sequence="3"/>
+    <menuitem id="menu_examen" name="Examens" parent="menu_root" action="act_examen" sequence="4"/>
+    <menuitem id="menu_cfg" name="Configuration" parent="menu_root" sequence="5" groups="ensiasd_scolarite.group_ensiasd_admin"/>
+    <menuitem id="menu_mod" name="Modules" parent="menu_cfg" action="act_module" sequence="1"/>
+    <menuitem id="menu_fil" name="Filieres" parent="menu_cfg" action="act_filiere" sequence="2"/>
+</odoo>

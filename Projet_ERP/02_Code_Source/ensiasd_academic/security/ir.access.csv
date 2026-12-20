@@ -1,0 +1,5 @@
+
+id,name,model_id,group_id/id,operation,domain
+access_academic_filiere_user,Academic filiere user,academic.filiere,base.group_user,crud,
+access_academic_module_user,Academic module user,academic.module,base.group_user,crud,
+access_academic_note_user,Academic note user,academic.note,base.group_user,crud,

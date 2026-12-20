@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="group_ensiasd_etudiant" model="res.groups"><field name="name">ENSIASD / Etudiant</field></record>
+    <record id="group_ensiasd_professeur" model="res.groups"><field name="name">ENSIASD / Professeur</field><field name="implied_ids" eval="[(4, ref('group_ensiasd_etudiant'))]"/></record>
+    <record id="group_ensiasd_admin" model="res.groups"><field name="name">ENSIASD / Administration</field><field name="implied_ids" eval="[(4, ref('group_ensiasd_professeur'))]"/></record>
+
+    <record id="acc_fil_etu" model="ir.access"><field name="name">fil.r</field><field name="model_id" ref="model_ensiasd_filiere"/><field name="group_id" ref="group_ensiasd_etudiant"/><field name="operation">r</field></record>
+    <record id="acc_fil_adm" model="ir.access"><field name="name">fil.crud</field><field name="model_id" ref="model_ensiasd_filiere"/><field name="group_id" ref="group_ensiasd_admin"/><field name="operation">crud</field></record>
+    <record id="acc_mod_etu" model="ir.access"><field name="name">mod.r</field><field name="model_id" ref="model_ensiasd_module"/><field name="group_id" ref="group_ensiasd_etudiant"/><field name="operation">r</field></record>
+    <record id="acc_mod_adm" model="ir.access"><field name="name">mod.crud</field><field name="model_id" ref="model_ensiasd_module"/><field name="group_id" ref="group_ensiasd_admin"/><field name="operation">crud</field></record>
+    <record id="acc_emp_etu" model="ir.access"><field name="name">emp.r</field><field name="model_id" ref="model_ensiasd_emploi"/><field name="group_id" ref="group_ensiasd_etudiant"/><field name="operation">r</field></record>
+    <record id="acc_emp_adm" model="ir.access"><field name="name">emp.crud</field><field name="model_id" ref="model_ensiasd_emploi"/><field name="group_id" ref="group_ensiasd_admin"/><field name="operation">crud</field></record>
+    <record id="acc_exa_etu" model="ir.access"><field name="name">exa.r</field><field name="model_id" ref="model_ensiasd_examen"/><field name="group_id" ref="group_ensiasd_etudiant"/><field name="operation">r</field></record>
+    <record id="acc_exa_adm" model="ir.access"><field name="name">exa.crud</field><field name="model_id" ref="model_ensiasd_examen"/><field name="group_id" ref="group_ensiasd_admin"/><field name="operation">crud</field></record>
+    <record id="acc_not_etu" model="ir.access"><field name="name">not.r</field><field name="model_id" ref="model_ensiasd_note"/><field name="group_id" ref="group_ensiasd_etudiant"/><field name="operation">r</field></record>
+    <record id="acc_not_prf" model="ir.access"><field name="name">not.cru</field><field name="model_id" ref="model_ensiasd_note"/><field name="group_id" ref="group_ensiasd_professeur"/><field name="operation">cru</field></record>
+    <record id="acc_not_adm" model="ir.access"><field name="name">not.crud</field><field name="model_id" ref="model_ensiasd_note"/><field name="group_id" ref="group_ensiasd_admin"/><field name="operation">crud</field></record>
+    <record id="acc_crs_etu" model="ir.access"><field name="name">crs.r</field><field name="model_id" ref="model_ensiasd_cours"/><field name="group_id" ref="group_ensiasd_etudiant"/><field name="operation">r</field></record>
+    <record id="acc_crs_prf" model="ir.access"><field name="name">crs.crud</field><field name="model_id" ref="model_ensiasd_cours"/><field name="group_id" ref="group_ensiasd_professeur"/><field name="operation">crud</field></record>
+</odoo>

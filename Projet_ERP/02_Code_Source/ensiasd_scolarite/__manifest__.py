@@ -1,0 +1,1 @@
+{'name': 'ENSIASD Scolarite IA', 'version': '2.0', 'category': 'Education', 'depends': ['base', 'contacts', 'hr', 'calendar'], 'data': ['security/security.xml', 'views/scolarite_views.xml'], 'installable': True, 'application': True}

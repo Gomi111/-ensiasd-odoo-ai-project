@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <menuitem
+        id="menu_ensiasd_academic_root"
+        name="ENSIASD Academic"
+        sequence="10"
+        groups="base.group_user"
+        web_icon="ensiasd_academic,static/description/icon.png"
+    />
+
+    <menuitem
+        id="menu_ensiasd_filiere"
+        name="Filières"
+        parent="menu_ensiasd_academic_root"
+        action="action_academic_filiere"
+        sequence="10"
+    />
+
+    <menuitem
+        id="menu_ensiasd_module"
+        name="Modules"
+        parent="menu_ensiasd_academic_root"
+        action="action_academic_module"
+        sequence="20"
+    />
+
+    <menuitem
+        id="menu_ensiasd_note"
+        name="Notes"
+        parent="menu_ensiasd_academic_root"
+        action="action_academic_note"
+        sequence="30"
+    />
+</odoo>
